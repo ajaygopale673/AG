@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'blog/base.html' %}
+   {% block content %}
+   <h2>Dashboard</h2>
+   <h3>My Post</h3>
+   {% for post in post %}
+   <div>
+      <h3>{{post.title}}</h3>
+      <p>{{post.content}}</p>
+      {% if post.is_published %}
+      <p>Published</p>
+      {% else %}
+      <p>not published</p>
+      {% endif %}
+      {% if perms.gems.can_publish_post and not post.is_published %}
+      <form method="POST" action="{%url 'published_post' post.id%}">
+        {% csrf_token %}
+        <button type="submit">Published Post</button>
+      </form>
+      {% endif %}
+      {%empty%}
+      <p>No post available</p>
+      {% endfor %}
+      {% endblock %}
+   </div>
+</body>
+</html>
